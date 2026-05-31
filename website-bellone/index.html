@@ -1,0 +1,1249 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Bellone Concept Cafe — Fuorigrotta, Napoli. Dalla colazione al dopocena, il punto di riferimento del quartiere.">
+  <title>Bellone Concept Cafe — Fuorigrotta, Napoli</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400;1,600&family=DM+Sans:wght@300;400&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --white: #FFFFFF;
+      --off-white: #F9F8F6;
+      --warm-off: #FAF7F2;
+      --surface: #F2F0ED;
+      --text-primary: #0D0D0D;
+      --text-secondary: #6B6B6B;
+      --text-tertiary: #AAAAAA;
+      --border: #E5E3DF;
+      --dark: #0D0D0D;
+      --dark-warm: #0F0B07;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 300;
+      color: var(--text-primary);
+      background: var(--white);
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    body::before {
+      content: '';
+      position: fixed;
+      top: 0; left: 0; right: 0; bottom: 0;
+      pointer-events: none;
+      z-index: 9998;
+      opacity: 0.03;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23noise)' opacity='1'/%3E%3C/svg%3E");
+    }
+
+    /* ---- NAVIGATION ---- */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      height: 72px;
+      z-index: 1000;
+      background: rgba(255,255,255,0.96);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 40px;
+    }
+
+    nav.scrolled { border-bottom: 1px solid var(--border); }
+
+    .nav-brand {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 20px;
+      font-weight: 400;
+      color: var(--text-primary);
+      text-decoration: none;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 40px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-family: 'DM Sans', sans-serif;
+      font-size: 11px;
+      font-weight: 400;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--text-secondary);
+      text-decoration: none;
+      transition: color 0.2s ease;
+    }
+
+    .nav-links a:hover, .nav-links a.active { color: var(--text-primary); }
+
+    .nav-hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      padding: 4px;
+      background: none;
+      border: none;
+    }
+
+    .nav-hamburger span {
+      display: block;
+      width: 24px;
+      height: 1px;
+      background: var(--text-primary);
+    }
+
+    .nav-overlay {
+      position: fixed;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: var(--white);
+      z-index: 999;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s ease;
+    }
+
+    .nav-overlay.open { opacity: 1; pointer-events: all; }
+
+    .nav-overlay-links { list-style: none; text-align: center; }
+    .nav-overlay-links li { margin-bottom: 32px; }
+    .nav-overlay-links a {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(32px, 6vw, 48px);
+      font-weight: 300;
+      color: var(--text-primary);
+      text-decoration: none;
+      transition: color 0.2s ease;
+    }
+    .nav-overlay-links a:hover { color: var(--text-secondary); }
+
+    .nav-overlay-close {
+      position: absolute;
+      top: 24px; right: 40px;
+      background: none; border: none;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 11px;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--text-tertiary);
+      cursor: pointer;
+      transition: color 0.2s ease;
+    }
+    .nav-overlay-close:hover { color: var(--text-primary); }
+
+    /* ---- UTILITIES ---- */
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 40px;
+    }
+
+    .fade-in {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.8s ease, transform 0.8s ease;
+    }
+    .fade-in.visible { opacity: 1; transform: translateY(0); }
+    .fade-in:nth-child(2) { transition-delay: 0.1s; }
+    .fade-in:nth-child(3) { transition-delay: 0.2s; }
+    .fade-in:nth-child(4) { transition-delay: 0.3s; }
+    .fade-in:nth-child(5) { transition-delay: 0.4s; }
+    .fade-in:nth-child(6) { transition-delay: 0.5s; }
+
+    .btn-primary {
+      display: inline-block;
+      background: var(--text-primary);
+      color: var(--white);
+      padding: 14px 36px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 12px;
+      font-weight: 400;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      text-decoration: none;
+      border: none;
+      border-radius: 0;
+      cursor: pointer;
+      transition: background 0.25s ease, transform 0.25s ease;
+    }
+    .btn-primary:hover { background: #333333; transform: translateY(-2px); }
+
+    .btn-ghost {
+      display: inline-block;
+      background: transparent;
+      color: var(--text-primary);
+      padding: 14px 36px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 12px;
+      font-weight: 400;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      text-decoration: none;
+      border: 1px solid var(--text-primary);
+      border-radius: 0;
+      cursor: pointer;
+      transition: background 0.25s ease, color 0.25s ease, transform 0.25s ease;
+    }
+    .btn-ghost:hover { background: var(--text-primary); color: var(--white); transform: translateY(-2px); }
+
+    .section-label {
+      font-family: 'DM Sans', sans-serif;
+      font-size: 11px;
+      font-weight: 400;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--text-tertiary);
+      margin-bottom: 16px;
+    }
+
+    .section-heading {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(36px, 5vw, 64px);
+      font-weight: 300;
+      color: var(--text-primary);
+      letter-spacing: -0.01em;
+    }
+
+    /* ---- HERO ---- */
+    #hero {
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: 1fr 40vw;
+      align-items: center;
+      padding-top: 72px;
+      position: relative;
+      background: var(--white);
+      overflow: hidden;
+    }
+
+    .hero-content {
+      padding: 0 40px 0 clamp(24px, 5vw, 80px);
+      z-index: 1;
+    }
+
+    .hero-image {
+      position: relative;
+      height: 100vh;
+      overflow: hidden;
+    }
+
+    .hero-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      display: block;
+    }
+
+    .hero-image::after {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: linear-gradient(to right, var(--white) 0%, transparent 18%);
+      pointer-events: none;
+    }
+
+    .card-icon {
+      margin-bottom: 20px;
+      color: var(--text-tertiary);
+    }
+
+    .contact-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 10px;
+    }
+
+    .contact-row svg { flex-shrink: 0; color: var(--text-tertiary); }
+
+    .offerta-col-img {
+      width: 100%;
+      aspect-ratio: 3 / 2;
+      overflow: hidden;
+      margin-bottom: 20px;
+    }
+
+    .offerta-col-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      filter: grayscale(10%);
+      transition: transform 0.5s ease;
+    }
+
+    .offerta-col:hover .offerta-col-img img {
+      transform: scale(1.04);
+    }
+
+    .hero-display {
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 300;
+      line-height: 1.0;
+      letter-spacing: -0.02em;
+      color: var(--text-primary);
+      margin-bottom: 24px;
+    }
+
+    .hero-display .line1 { font-size: clamp(64px, 10vw, 140px); display: block; }
+    .hero-display .line2 { font-size: clamp(48px, 7vw, 100px); display: block; }
+
+    .hero-location {
+      font-family: 'DM Sans', sans-serif;
+      font-size: 12px;
+      font-weight: 400;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--text-tertiary);
+      margin-bottom: 24px;
+    }
+
+    .hero-desc {
+      font-family: 'DM Sans', sans-serif;
+      font-size: 16px;
+      font-weight: 300;
+      color: var(--text-secondary);
+      max-width: 480px;
+      line-height: 1.75;
+      margin-bottom: 40px;
+    }
+
+    .hero-ctas {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .hero-bottom {
+      position: absolute;
+      bottom: 0;
+      left: 0; right: 0;
+      padding: 0 40px 32px;
+    }
+
+    .hero-rule { width: 100%; height: 1px; background: var(--border); margin-bottom: 16px; }
+
+    .hero-address {
+      font-family: 'DM Sans', sans-serif;
+      font-size: 11px;
+      font-weight: 400;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--text-tertiary);
+    }
+
+    /* ---- IL LOCALE ---- */
+    #il-locale {
+      padding: 120px 0;
+      background: var(--off-white);
+    }
+
+    .locale-grid {
+      display: grid;
+      grid-template-columns: 55fr 45fr;
+      gap: 72px;
+      align-items: center;
+    }
+
+    .locale-label {
+      font-family: 'DM Sans', sans-serif;
+      font-size: 11px;
+      font-weight: 400;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--text-tertiary);
+      margin-bottom: 32px;
+    }
+
+    .locale-quote {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(26px, 4vw, 44px);
+      font-weight: 300;
+      font-style: italic;
+      color: var(--text-primary);
+      line-height: 1.25;
+      margin-bottom: 40px;
+    }
+
+    .locale-body p {
+      font-family: 'DM Sans', sans-serif;
+      font-size: 16px;
+      font-weight: 300;
+      line-height: 1.75;
+      color: #3D3D3D;
+      max-width: 640px;
+      margin-bottom: 24px;
+    }
+
+    .monogram-block {
+      width: 100%;
+      aspect-ratio: 4 / 5;
+      background: var(--surface);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .monogram-letter {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 200px;
+      font-weight: 300;
+      font-style: italic;
+      color: var(--border);
+      line-height: 1;
+      user-select: none;
+    }
+
+    /* ---- L'OFFERTA ---- */
+    #lofferta {
+      padding: 120px 0;
+      background: var(--white);
+    }
+
+    .offerta-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      margin-top: 64px;
+      position: relative;
+    }
+
+    .offerta-col {
+      padding: 0 32px;
+      position: relative;
+    }
+
+    .offerta-col + .offerta-col::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 1px;
+      background: var(--border);
+    }
+
+    .offerta-col:first-child { padding-left: 0; }
+    .offerta-col:last-child { padding-right: 0; }
+
+    .offerta-time {
+      font-family: 'DM Sans', sans-serif;
+      font-size: 10px;
+      font-weight: 400;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--text-tertiary);
+      margin-bottom: 12px;
+    }
+
+    .offerta-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 28px;
+      font-weight: 300;
+      color: var(--text-primary);
+      margin-bottom: 16px;
+      line-height: 1.1;
+    }
+
+    .offerta-body {
+      font-family: 'DM Sans', sans-serif;
+      font-size: 14px;
+      font-weight: 300;
+      line-height: 1.75;
+      color: #3D3D3D;
+    }
+
+    .offerta-footer {
+      margin-top: 56px;
+      padding-top: 24px;
+      border-top: 1px solid var(--border);
+    }
+
+    .offerta-footer p {
+      font-family: 'DM Sans', sans-serif;
+      font-size: 12px;
+      font-weight: 300;
+      color: var(--text-tertiary);
+    }
+
+    /* ---- PRENOTA ---- */
+    #prenota {
+      padding: 120px 0;
+      background: var(--warm-off);
+    }
+
+    .prenota-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: start;
+    }
+
+    .prenota-heading {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(36px, 5vw, 64px);
+      font-weight: 300;
+      color: var(--text-primary);
+      letter-spacing: -0.01em;
+      margin-bottom: 24px;
+    }
+
+    .prenota-body {
+      font-family: 'DM Sans', sans-serif;
+      font-size: 16px;
+      font-weight: 300;
+      line-height: 1.75;
+      color: #3D3D3D;
+      margin-bottom: 24px;
+    }
+
+    .prenota-note {
+      font-family: 'DM Sans', sans-serif;
+      font-size: 13px;
+      font-weight: 300;
+      color: var(--text-tertiary);
+      line-height: 1.6;
+    }
+
+    .form-group { margin-bottom: 32px; }
+
+    .form-label {
+      display: block;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 10px;
+      font-weight: 400;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--text-tertiary);
+      margin-bottom: 6px;
+    }
+
+    .form-input,
+    .form-textarea,
+    .form-select {
+      width: 100%;
+      border: none;
+      border-bottom: 1px solid var(--border);
+      background: transparent;
+      padding: 12px 0;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 15px;
+      font-weight: 300;
+      color: var(--text-primary);
+      outline: none;
+      transition: border-bottom-color 0.2s ease;
+      border-radius: 0;
+      -webkit-appearance: none;
+    }
+
+    .form-input:focus,
+    .form-textarea:focus,
+    .form-select:focus { border-bottom-color: var(--text-primary); }
+
+    .form-textarea { resize: vertical; min-height: 80px; }
+
+    .form-select { cursor: pointer; }
+
+    .form-success {
+      display: none;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 13px;
+      font-weight: 300;
+      color: var(--text-secondary);
+      margin-top: 16px;
+      letter-spacing: 0.08em;
+    }
+
+    /* ---- DOVE SIAMO ---- */
+    #dove-siamo {
+      padding: 120px 0;
+      background: var(--dark-warm);
+    }
+
+    #dove-siamo .container { max-width: 1000px; }
+
+    .dove-label {
+      font-family: 'DM Sans', sans-serif;
+      font-size: 11px;
+      font-weight: 400;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.4);
+      margin-bottom: 24px;
+    }
+
+    .dove-heading {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(36px, 5vw, 64px);
+      font-weight: 300;
+      color: var(--white);
+      margin-bottom: 32px;
+      letter-spacing: -0.01em;
+    }
+
+    .dove-body {
+      font-family: 'DM Sans', sans-serif;
+      font-size: 16px;
+      font-weight: 300;
+      line-height: 1.9;
+      color: rgba(255,255,255,0.75);
+      max-width: 640px;
+      margin-bottom: 64px;
+    }
+
+    .dove-info-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 48px;
+    }
+
+    .dove-info-col dt {
+      font-family: 'DM Sans', sans-serif;
+      font-size: 10px;
+      font-weight: 400;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.35);
+      margin-bottom: 6px;
+    }
+
+    .dove-info-col dd {
+      font-family: 'DM Sans', sans-serif;
+      font-size: 15px;
+      font-weight: 300;
+      color: rgba(255,255,255,0.8);
+      margin-bottom: 24px;
+    }
+
+    /* ---- FOOTER ---- */
+    footer {
+      padding: 40px 0;
+      background: var(--white);
+      border-top: 1px solid var(--border);
+    }
+
+    .footer-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+    }
+
+    .footer-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 16px;
+      font-weight: 400;
+      color: var(--text-primary);
+    }
+
+    .footer-location {
+      font-family: 'DM Sans', sans-serif;
+      font-size: 12px;
+      font-weight: 300;
+      color: var(--text-secondary);
+    }
+
+    .footer-credit {
+      font-family: 'DM Sans', sans-serif;
+      font-size: 12px;
+      font-weight: 300;
+      color: var(--text-secondary);
+    }
+
+    .footer-bottom {
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+    }
+
+    .footer-copy {
+      font-family: 'DM Sans', sans-serif;
+      font-size: 11px;
+      font-weight: 300;
+      color: var(--text-tertiary);
+    }
+
+    /* ---- VOICE WIDGET ---- */
+    .voice-trigger {
+      position: fixed;
+      bottom: 32px; right: 32px;
+      width: 56px; height: 56px;
+      background: var(--text-primary);
+      border: none;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      z-index: 9999;
+      transition: transform 0.2s ease;
+    }
+    .voice-trigger:hover { transform: scale(1.05); }
+
+    .voice-panel {
+      position: fixed;
+      bottom: 104px; right: 32px;
+      width: 360px; height: 520px;
+      background: var(--white);
+      border: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      z-index: 9999;
+      opacity: 0;
+      transform: translateY(12px);
+      pointer-events: none;
+      transition: opacity 0.3s ease, transform 0.3s ease;
+    }
+    .voice-panel.open { opacity: 1; transform: translateY(0); pointer-events: all; }
+
+    .voice-panel-header {
+      height: 60px;
+      border-bottom: 1px solid var(--border);
+      padding: 0 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .voice-panel-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 17px;
+      font-weight: 400;
+      color: var(--text-primary);
+    }
+
+    .voice-panel-status {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .status-dot {
+      width: 8px; height: 8px;
+      background: #4CAF50;
+      border-radius: 50%;
+    }
+
+    .status-text {
+      font-family: 'DM Sans', sans-serif;
+      font-size: 11px;
+      font-weight: 400;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--text-secondary);
+    }
+
+    .voice-panel-close {
+      background: none; border: none;
+      cursor: pointer;
+      width: 24px; height: 24px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-tertiary);
+      font-size: 18px;
+      transition: color 0.2s ease;
+      margin-left: 12px;
+    }
+    .voice-panel-close:hover { color: var(--text-primary); }
+
+    .voice-messages {
+      flex: 1;
+      overflow-y: auto;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .message {
+      max-width: 80%;
+      padding: 12px 16px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 14px;
+      font-weight: 300;
+      line-height: 1.6;
+    }
+    .message.agent { background: var(--off-white); color: var(--text-primary); align-self: flex-start; }
+    .message.user { background: var(--text-primary); color: var(--white); align-self: flex-end; }
+
+    .typing-indicator {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      padding: 12px 16px;
+      background: var(--off-white);
+      align-self: flex-start;
+      max-width: 80px;
+    }
+
+    .typing-dot {
+      width: 6px; height: 6px;
+      background: var(--text-tertiary);
+      border-radius: 50%;
+      animation: typingPulse 1.4s infinite;
+    }
+    .typing-dot:nth-child(2) { animation-delay: 0.2s; }
+    .typing-dot:nth-child(3) { animation-delay: 0.4s; }
+
+    @keyframes typingPulse {
+      0%, 100% { opacity: 0.3; transform: scale(0.8); }
+      50% { opacity: 1; transform: scale(1); }
+    }
+
+    .voice-input-area {
+      border-top: 1px solid var(--border);
+      padding: 0 16px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .voice-input-row {
+      height: 64px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .voice-text-input {
+      flex: 1;
+      border: none; outline: none;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 14px;
+      font-weight: 300;
+      background: transparent;
+      color: var(--text-primary);
+    }
+    .voice-text-input::placeholder { color: var(--text-tertiary); }
+
+    .voice-send-btn {
+      width: 36px; height: 36px;
+      background: var(--text-primary);
+      border: none; border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: transform 0.2s ease;
+      flex-shrink: 0;
+    }
+    .voice-send-btn:hover { transform: scale(1.05); }
+
+    .voice-hold-btn {
+      width: 100%; height: 40px;
+      background: none;
+      border: 1px solid var(--border);
+      font-family: 'DM Sans', sans-serif;
+      font-size: 11px;
+      font-weight: 400;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--text-secondary);
+      cursor: pointer;
+      margin-bottom: 12px;
+      transition: background 0.2s ease;
+    }
+    .voice-hold-btn:hover { background: var(--surface); }
+
+    /* ---- RESPONSIVE ---- */
+    @media (max-width: 768px) {
+      nav { padding: 0 24px; }
+      .nav-links { display: none; }
+      .nav-hamburger { display: flex; }
+      .container { padding: 0 24px; }
+      .hero-content { padding: 0 24px; }
+      .hero-bottom { padding: 0 24px 32px; }
+      .hero-ctas { flex-direction: column; }
+      #hero { grid-template-columns: 1fr; }
+      .hero-image { display: none; }
+
+      #il-locale,
+      #lofferta,
+      #prenota,
+      #dove-siamo { padding: 72px 0; }
+
+      .locale-grid { grid-template-columns: 1fr; gap: 40px; }
+      .offerta-grid { grid-template-columns: 1fr 1fr; }
+      .offerta-col { padding: 0 16px; }
+      .offerta-col:first-child { padding-left: 0; }
+      .prenota-grid { grid-template-columns: 1fr; gap: 48px; }
+      .dove-info-grid { grid-template-columns: 1fr; gap: 24px; }
+      .footer-top { flex-direction: column; gap: 8px; text-align: center; }
+      .voice-panel { right: 16px; left: 16px; width: auto; bottom: 96px; }
+      .voice-trigger { right: 16px; bottom: 24px; }
+    }
+
+    @media (max-width: 480px) {
+      .offerta-grid { grid-template-columns: 1fr; }
+      .offerta-col + .offerta-col::before { display: none; }
+      .offerta-col { padding: 0; border-bottom: 1px solid var(--border); padding-bottom: 32px; margin-bottom: 32px; }
+      .offerta-col:last-child { border-bottom: none; margin-bottom: 0; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAVIGATION -->
+  <nav id="main-nav">
+    <a href="#hero" class="nav-brand">Bellone Concept Cafe</a>
+    <ul class="nav-links" id="nav-links">
+      <li><a href="#il-locale" data-section="il-locale">Il Locale</a></li>
+      <li><a href="#lofferta" data-section="lofferta">L'Offerta</a></li>
+      <li><a href="#prenota" data-section="prenota">Prenota</a></li>
+      <li><a href="#dove-siamo" data-section="dove-siamo">Contatti</a></li>
+    </ul>
+    <button class="nav-hamburger" id="hamburger" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+  <!-- MOBILE OVERLAY -->
+  <div class="nav-overlay" id="nav-overlay">
+    <button class="nav-overlay-close" id="overlay-close">Chiudi</button>
+    <ul class="nav-overlay-links">
+      <li><a href="#il-locale" class="overlay-link">Il Locale</a></li>
+      <li><a href="#lofferta" class="overlay-link">L'Offerta</a></li>
+      <li><a href="#prenota" class="overlay-link">Prenota</a></li>
+      <li><a href="#dove-siamo" class="overlay-link">Contatti</a></li>
+    </ul>
+  </div>
+
+  <!-- HERO -->
+  <section id="hero">
+    <div class="hero-content">
+      <div class="hero-display fade-in">
+        <span class="line1">Bellone</span>
+        <span class="line2">Concept Cafe.</span>
+      </div>
+      <p class="hero-location fade-in">Fuorigrotta — Napoli</p>
+      <p class="hero-desc fade-in">Un luogo pensato per ogni ora del giorno. Dalla colazione al dopocena, il Bellone e il punto di riferimento del quartiere.</p>
+      <div class="hero-ctas fade-in">
+        <a href="#prenota" class="btn-primary">Prenota un tavolo</a>
+        <a href="#lofferta" class="btn-ghost">Scopri il menu</a>
+      </div>
+    </div>
+    <div class="hero-image fade-in">
+      <img
+        src="https://images.unsplash.com/photo-1554118811-1e0d58224f24?auto=format&fit=crop&w=900&q=85"
+        alt="Interno del Bellone Concept Cafe"
+        loading="eager">
+    </div>
+    <div class="hero-bottom">
+      <div class="hero-rule"></div>
+      <span class="hero-address">Piazzale Vincenzo Tecchio — aperto tutti i giorni</span>
+    </div>
+  </section>
+
+  <!-- IL LOCALE -->
+  <section id="il-locale">
+    <div class="container">
+      <div class="locale-grid">
+        <div class="fade-in">
+          <p class="locale-label">La nostra storia</p>
+          <p class="locale-quote">"Un ingegnere che ha scelto l'ospitalita. Un quartiere che meritava di meglio."</p>
+          <div class="locale-body">
+            <p>Francesco Bellone e ingegnere di formazione e imprenditore per vocazione. Quando ha immaginato il Bellone Concept Cafe, non ha pensato a un bar. Ha pensato a un sistema: ogni ora del giorno con la sua atmosfera, ogni cliente con il suo rituale, ogni spazio con la sua funzione.</p>
+            <p>Fuorigrotta non aveva un posto cosi. Un luogo dove la colazione e una cerimonia, il pranzo e veloce ma non banale, il dopocena e qualcosa da assaporare. Il Bellone e quella risposta.</p>
+          </div>
+        </div>
+        <div class="monogram-block fade-in" style="overflow:hidden; position:relative;">
+          <img src="https://images.unsplash.com/photo-1521017432531-fbd92d768814?auto=format&fit=crop&w=700&q=85" alt="Il Bellone" style="width:100%;height:100%;object-fit:cover;display:block;" loading="lazy">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- L'OFFERTA -->
+  <section id="lofferta">
+    <div class="container">
+      <p class="section-label fade-in">Dalla mattina alla notte</p>
+      <h2 class="section-heading fade-in">Un concetto per ogni momento.</h2>
+      <div class="offerta-grid">
+        <div class="offerta-col fade-in">
+          <div class="offerta-col-img">
+            <img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=500&q=80" alt="Colazione" loading="lazy">
+          </div>
+          <p class="offerta-time">Mattina</p>
+          <h3 class="offerta-name">Colazione e pasticceria</h3>
+          <p class="offerta-body">Cornetti, dolci artigianali, caffe napoletano. Il rito del mattino, senza fretta.</p>
+        </div>
+        <div class="offerta-col fade-in">
+          <div class="offerta-col-img">
+            <img src="https://images.unsplash.com/photo-1476224203421-9ac39bcb3327?auto=format&fit=crop&w=500&q=80" alt="Pranzo" loading="lazy">
+          </div>
+          <p class="offerta-time">Pranzo</p>
+          <h3 class="offerta-name">Rosticceria e tavola calda</h3>
+          <p class="offerta-body">Piatti del giorno, rosticceria classica napoletana. Veloce, buono, senza compromessi.</p>
+        </div>
+        <div class="offerta-col fade-in">
+          <div class="offerta-col-img">
+            <img src="https://images.unsplash.com/photo-1536935338788-846bb9981813?auto=format&fit=crop&w=500&q=80" alt="Aperitivo" loading="lazy">
+          </div>
+          <p class="offerta-time">Aperitivo</p>
+          <h3 class="offerta-name">Cocktail e aperitivo</h3>
+          <p class="offerta-body">Dal tardo pomeriggio, il Bellone si trasforma. Cocktail curati, stuzzichini, la luce giusta.</p>
+        </div>
+        <div class="offerta-col fade-in">
+          <div class="offerta-col-img">
+            <img src="https://images.unsplash.com/photo-1470337458703-46ad1756a187?auto=format&fit=crop&w=500&q=80" alt="Sera" loading="lazy">
+          </div>
+          <p class="offerta-time">Sera</p>
+          <h3 class="offerta-name">Lounge e dopocena</h3>
+          <p class="offerta-body">L'atmosfera si abbassa, la musica si alza di un tono. Per chi non ha fretta di tornare a casa.</p>
+        </div>
+      </div>
+      <div class="offerta-footer fade-in">
+        <p>Tabacchi e servizi aggiuntivi disponibili</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRENOTA -->
+  <section id="prenota">
+    <div class="container">
+      <div class="prenota-grid">
+        <div class="fade-in">
+          <h2 class="prenota-heading">Riserva il tuo tavolo.</h2>
+          <p class="prenota-body">Per gruppi, occasioni speciali o semplicemente per essere sicuri di trovare posto. La prenotazione e semplice e gratuita.</p>
+          <p class="prenota-note">Per prenotazioni di gruppo superiori a 8 persone, contattateci direttamente al telefono.</p>
+        </div>
+        <div class="fade-in">
+          <form id="book-form" novalidate>
+            <div class="form-group">
+              <label class="form-label" for="nome">Nome</label>
+              <input class="form-input" type="text" id="nome" name="nome" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="data">Data</label>
+              <input class="form-input" type="date" id="data" name="data" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="ora">Ora</label>
+              <input class="form-input" type="time" id="ora" name="ora" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="persone">Numero di persone</label>
+              <select class="form-select" id="persone" name="persone" required>
+                <option value="">Seleziona</option>
+                <option value="1-2">1 — 2 persone</option>
+                <option value="3-4">3 — 4 persone</option>
+                <option value="5-6">5 — 6 persone</option>
+                <option value="7-8">7 — 8 persone</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="note">Note</label>
+              <textarea class="form-textarea form-input" id="note" name="note" placeholder="Intolleranze, occasioni speciali..."></textarea>
+            </div>
+            <button type="submit" class="btn-primary">Prenota ora</button>
+            <p class="form-success" id="form-success">Messaggio inviato</p>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DOVE SIAMO -->
+  <section id="dove-siamo">
+    <div class="container">
+      <p class="dove-label fade-in">Come raggiungerci</p>
+      <h2 class="dove-heading fade-in">Siamo a Fuorigrotta.</h2>
+      <p class="dove-body fade-in">Il Bellone si trova in Piazzale Vincenzo Tecchio, nel cuore di Fuorigrotta, a pochi passi dallo Stadio Diego Armando Maradona. Facilmente raggiungibile con i mezzi pubblici e con parcheggio disponibile nelle vicinanze.</p>
+      <div class="dove-info-grid fade-in">
+        <dl class="dove-info-col">
+          <dt>Indirizzo</dt>
+          <dd>Piazzale Vincenzo Tecchio, Fuorigrotta, Napoli</dd>
+          <dt>Telefono</dt>
+          <dd>+39 340 526 5867</dd>
+          <dt>Email</dt>
+          <dd>info@belloneconceptcafe.it</dd>
+        </dl>
+        <dl class="dove-info-col">
+          <dt>Orari</dt>
+          <dd>Tutti i giorni — 06:30 / 02:00</dd>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="container">
+      <div class="footer-top">
+        <span class="footer-name">Bellone Concept Cafe</span>
+        <span class="footer-location">Fuorigrotta, Napoli</span>
+        <span class="footer-credit">Synervo</span>
+      </div>
+      <div class="footer-bottom">
+        <span class="footer-copy">Sito realizzato da Synervo</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- VOICE WIDGET -->
+  <button class="voice-trigger" id="voice-trigger" aria-label="Assistente virtuale">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/>
+      <path d="M19 10v2a7 7 0 0 1-14 0v-2"/>
+      <line x1="12" y1="19" x2="12" y2="23"/>
+      <line x1="8" y1="23" x2="16" y2="23"/>
+    </svg>
+  </button>
+
+  <div class="voice-panel" id="voice-panel">
+    <div class="voice-panel-header">
+      <span class="voice-panel-title">Bellone Concept Cafe</span>
+      <div class="voice-panel-status">
+        <div class="status-dot"></div>
+        <span class="status-text">Online</span>
+        <button class="voice-panel-close" id="voice-panel-close" aria-label="Chiudi">&#x2715;</button>
+      </div>
+    </div>
+    <div class="voice-messages" id="voice-messages"></div>
+    <div class="voice-input-area">
+      <div class="voice-input-row">
+        <input class="voice-text-input" id="voice-text-input" type="text" placeholder="Scrivi un messaggio...">
+        <button class="voice-send-btn" id="voice-send-btn" aria-label="Invia">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="22" y1="2" x2="11" y2="13"/>
+            <polygon points="22 2 15 22 11 13 2 9 22 2"/>
+          </svg>
+        </button>
+      </div>
+      <button class="voice-hold-btn">Tieni premuto per parlare</button>
+    </div>
+  </div>
+
+  <script>
+    const mainNav = document.getElementById('main-nav');
+    window.addEventListener('scroll', () => {
+      mainNav.classList.toggle('scrolled', window.scrollY > 80);
+    });
+
+    const hamburger = document.getElementById('hamburger');
+    const navOverlay = document.getElementById('nav-overlay');
+    hamburger.addEventListener('click', () => navOverlay.classList.add('open'));
+    document.getElementById('overlay-close').addEventListener('click', () => navOverlay.classList.remove('open'));
+    document.querySelectorAll('.overlay-link').forEach(l => l.addEventListener('click', () => navOverlay.classList.remove('open')));
+
+    const fadeEls = document.querySelectorAll('.fade-in');
+    const fadeObserver = new IntersectionObserver((entries) => {
+      entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+    }, { threshold: 0.12 });
+    const noTransStyle = document.createElement('style');
+    noTransStyle.textContent = '.fade-in { transition: none !important; }';
+    document.head.appendChild(noTransStyle);
+    fadeEls.forEach(el => {
+      fadeObserver.observe(el);
+      const r = el.getBoundingClientRect();
+      if (r.top < window.innerHeight && r.bottom > 0) el.classList.add('visible');
+    });
+    requestAnimationFrame(() => requestAnimationFrame(() => document.head.removeChild(noTransStyle)));
+
+    const navLinks = document.querySelectorAll('.nav-links a[data-section]');
+    const sectionObserver = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          navLinks.forEach(l => l.classList.remove('active'));
+          const a = document.querySelector(`.nav-links a[data-section="${e.target.id}"]`);
+          if (a) a.classList.add('active');
+        }
+      });
+    }, { threshold: 0.4 });
+    document.querySelectorAll('section[id]').forEach(s => sectionObserver.observe(s));
+
+    document.getElementById('book-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const nome = document.getElementById('nome').value.trim();
+      const data = document.getElementById('data').value;
+      const ora = document.getElementById('ora').value;
+      const persone = document.getElementById('persone').value;
+      if (!nome || !data || !ora || !persone) return;
+      document.getElementById('form-success').style.display = 'block';
+      e.target.querySelector('button[type="submit"]').textContent = 'Prenotato';
+      e.target.querySelector('button[type="submit"]').style.opacity = '0.6';
+    });
+
+    // ---- VOICE WIDGET ----
+    const voiceTrigger = document.getElementById('voice-trigger');
+    const voicePanel = document.getElementById('voice-panel');
+    const voiceMessages = document.getElementById('voice-messages');
+    const voiceTextInput = document.getElementById('voice-text-input');
+    let panelOpened = false;
+
+    function createTyping() {
+      const el = document.createElement('div');
+      el.className = 'typing-indicator';
+      el.innerHTML = '<div class="typing-dot"></div><div class="typing-dot"></div><div class="typing-dot"></div>';
+      return el;
+    }
+
+    function addMsg(text, type) {
+      const m = document.createElement('div');
+      m.className = `message ${type}`;
+      m.textContent = text;
+      voiceMessages.appendChild(m);
+      voiceMessages.scrollTop = voiceMessages.scrollHeight;
+    }
+
+    voiceTrigger.addEventListener('click', () => {
+      voicePanel.classList.toggle('open');
+      if (voicePanel.classList.contains('open') && !panelOpened) {
+        panelOpened = true;
+        // SYNERVO: connect voice/chat API here
+        setTimeout(() => {
+          const t = createTyping();
+          voiceMessages.appendChild(t);
+          voiceMessages.scrollTop = voiceMessages.scrollHeight;
+          setTimeout(() => {
+            t.remove();
+            addMsg('Benvenuto al Bellone. Sono Giulia, posso aiutarti con prenotazioni, orari e informazioni sul locale.', 'agent');
+          }, 1200);
+        }, 600);
+      }
+    });
+
+    document.getElementById('voice-panel-close').addEventListener('click', () => voicePanel.classList.remove('open'));
+
+    function sendMsg() {
+      const text = voiceTextInput.value.trim();
+      if (!text) return;
+      addMsg(text, 'user');
+      voiceTextInput.value = '';
+      // SYNERVO: connect voice/chat API here
+      const t = createTyping();
+      voiceMessages.appendChild(t);
+      voiceMessages.scrollTop = voiceMessages.scrollHeight;
+      setTimeout(() => {
+        t.remove();
+        addMsg('Grazie per il messaggio. Un operatore ti risponderà a breve.', 'agent');
+      }, 1500);
+    }
+
+    document.getElementById('voice-send-btn').addEventListener('click', sendMsg);
+    voiceTextInput.addEventListener('keydown', e => { if (e.key === 'Enter') sendMsg(); });
+  </script>
+
+</body>
+</html>

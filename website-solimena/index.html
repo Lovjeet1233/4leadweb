@@ -1,0 +1,1412 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Gerardo Solimena — Artigiano. Lavori su misura, consulenza e assistenza a Forenza, Basilicata.">
+  <title>Gerardo Solimena — Artigiano, Forenza</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400;1,600&family=DM+Sans:wght@300;400&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --white: #FFFFFF;
+      --off-white: #F9F8F6;
+      --warm-off: #FAF7F2;
+      --surface: #F2F0ED;
+      --text-primary: #0D0D0D;
+      --text-secondary: #6B6B6B;
+      --text-tertiary: #AAAAAA;
+      --border: #E5E3DF;
+      --dark: #0D0D0D;
+      --dark-warm: #0F0B07;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 300;
+      color: var(--text-primary);
+      background: var(--white);
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    body::before {
+      content: '';
+      position: fixed;
+      top: 0; left: 0; right: 0; bottom: 0;
+      pointer-events: none;
+      z-index: 9998;
+      opacity: 0.03;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23noise)' opacity='1'/%3E%3C/svg%3E");
+    }
+
+    /* ---- NAVIGATION ---- */
+    nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 72px;
+      z-index: 1000;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 40px;
+      transition: border-bottom 0.2s ease;
+    }
+
+    nav.scrolled {
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-brand {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 20px;
+      font-weight: 400;
+      color: var(--text-primary);
+      text-decoration: none;
+      letter-spacing: -0.01em;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 40px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-family: 'DM Sans', sans-serif;
+      font-size: 11px;
+      font-weight: 400;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--text-secondary);
+      text-decoration: none;
+      transition: color 0.2s ease;
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active {
+      color: var(--text-primary);
+    }
+
+    .nav-hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      padding: 4px;
+      background: none;
+      border: none;
+    }
+
+    .nav-hamburger span {
+      display: block;
+      width: 24px;
+      height: 1px;
+      background: var(--text-primary);
+      transition: all 0.3s ease;
+    }
+
+    .nav-overlay {
+      position: fixed;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: var(--white);
+      z-index: 999;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s ease;
+    }
+
+    .nav-overlay.open {
+      opacity: 1;
+      pointer-events: all;
+    }
+
+    .nav-overlay-links {
+      list-style: none;
+      text-align: center;
+    }
+
+    .nav-overlay-links li {
+      margin-bottom: 32px;
+    }
+
+    .nav-overlay-links a {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(32px, 6vw, 48px);
+      font-weight: 300;
+      color: var(--text-primary);
+      text-decoration: none;
+      letter-spacing: -0.01em;
+      transition: color 0.2s ease;
+    }
+
+    .nav-overlay-links a:hover {
+      color: var(--text-secondary);
+    }
+
+    .nav-overlay-close {
+      position: absolute;
+      top: 24px;
+      right: 40px;
+      background: none;
+      border: none;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 11px;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--text-tertiary);
+      cursor: pointer;
+      transition: color 0.2s ease;
+    }
+
+    .nav-overlay-close:hover {
+      color: var(--text-primary);
+    }
+
+    /* ---- CONTAINER ---- */
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 40px;
+    }
+
+    /* ---- FADE IN ANIMATION ---- */
+    .fade-in {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.8s ease, transform 0.8s ease;
+    }
+
+    .fade-in.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .fade-in:nth-child(2) { transition-delay: 0.1s; }
+    .fade-in:nth-child(3) { transition-delay: 0.2s; }
+    .fade-in:nth-child(4) { transition-delay: 0.3s; }
+    .fade-in:nth-child(5) { transition-delay: 0.4s; }
+    .fade-in:nth-child(6) { transition-delay: 0.5s; }
+
+    /* ---- BUTTONS ---- */
+    .btn-primary {
+      display: inline-block;
+      background: var(--text-primary);
+      color: var(--white);
+      padding: 14px 36px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 12px;
+      font-weight: 400;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      text-decoration: none;
+      border: none;
+      border-radius: 0;
+      cursor: pointer;
+      transition: background 0.25s ease, transform 0.25s ease;
+    }
+
+    .btn-primary:hover {
+      background: #333333;
+      transform: translateY(-2px);
+    }
+
+    .btn-ghost {
+      display: inline-block;
+      background: transparent;
+      color: var(--text-primary);
+      padding: 14px 36px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 12px;
+      font-weight: 400;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      text-decoration: none;
+      border: 1px solid var(--text-primary);
+      border-radius: 0;
+      cursor: pointer;
+      transition: background 0.25s ease, color 0.25s ease, transform 0.25s ease;
+    }
+
+    .btn-ghost:hover {
+      background: var(--text-primary);
+      color: var(--white);
+      transform: translateY(-2px);
+    }
+
+    /* ---- LABELS ---- */
+    .label {
+      font-family: 'DM Sans', sans-serif;
+      font-size: 11px;
+      font-weight: 400;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--text-tertiary);
+    }
+
+    /* ---- HERO ---- */
+    #hero {
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: 1fr 38vw;
+      align-items: center;
+      padding-top: 72px;
+      position: relative;
+      background: var(--white);
+      overflow: hidden;
+    }
+
+    .hero-content {
+      padding: 0 40px 0 clamp(24px, 5vw, 80px);
+      z-index: 1;
+    }
+
+    .hero-image {
+      position: relative;
+      height: 100vh;
+      overflow: hidden;
+    }
+
+    .hero-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      display: block;
+      filter: grayscale(18%) contrast(1.04);
+    }
+
+    .hero-image::after {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: linear-gradient(to right, var(--white) 0%, transparent 20%);
+      pointer-events: none;
+    }
+
+    .card-icon {
+      margin-bottom: 20px;
+      color: var(--text-tertiary);
+    }
+
+    .contact-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 8px;
+    }
+
+    .contact-row svg {
+      flex-shrink: 0;
+      color: var(--text-tertiary);
+    }
+
+    .chi-siamo-image {
+      margin-top: 48px;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      overflow: hidden;
+    }
+
+    .chi-siamo-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      filter: grayscale(12%) contrast(1.03);
+    }
+
+    .hero-ornament {
+      display: block;
+      width: 40px;
+      height: 1px;
+      background: var(--text-primary);
+      margin-bottom: 48px;
+    }
+
+    .hero-heading {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(52px, 8vw, 110px);
+      font-weight: 300;
+      line-height: 1.05;
+      letter-spacing: -0.02em;
+      color: var(--text-primary);
+      margin-bottom: 32px;
+    }
+
+    .hero-sub {
+      font-family: 'DM Sans', sans-serif;
+      font-size: 17px;
+      font-weight: 300;
+      color: var(--text-secondary);
+      margin-bottom: 16px;
+    }
+
+    .hero-tagline {
+      font-family: 'DM Sans', sans-serif;
+      font-size: 11px;
+      font-weight: 400;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--text-tertiary);
+      margin-bottom: 48px;
+    }
+
+    .hero-bottom {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      padding: 0 40px 32px;
+    }
+
+    .hero-rule {
+      width: 100%;
+      height: 1px;
+      background: var(--border);
+      margin-bottom: 16px;
+    }
+
+    .hero-scroll {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .hero-scroll-label {
+      font-family: 'DM Sans', sans-serif;
+      font-size: 11px;
+      font-weight: 400;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--text-tertiary);
+    }
+
+    .hero-arrow {
+      width: 12px;
+      height: 12px;
+      border-right: 1px solid var(--text-tertiary);
+      border-bottom: 1px solid var(--text-tertiary);
+      transform: rotate(45deg);
+      animation: arrowPulse 2s ease infinite;
+    }
+
+    @keyframes arrowPulse {
+      0%, 100% { opacity: 0.4; transform: rotate(45deg) translateY(0); }
+      50% { opacity: 1; transform: rotate(45deg) translateY(3px); }
+    }
+
+    /* ---- CHI SIAMO ---- */
+    #chi-siamo {
+      padding: 120px 0;
+      background: var(--off-white);
+    }
+
+    .chi-siamo-grid {
+      display: grid;
+      grid-template-columns: 3fr 2fr;
+      gap: 80px;
+      align-items: start;
+    }
+
+    .pull-quote {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(28px, 4vw, 48px);
+      font-weight: 300;
+      font-style: italic;
+      color: #3A3A3A;
+      line-height: 1.3;
+    }
+
+    .chi-siamo-body p {
+      font-family: 'DM Sans', sans-serif;
+      font-size: 16px;
+      font-weight: 300;
+      line-height: 1.75;
+      color: #3D3D3D;
+      max-width: 640px;
+      margin-bottom: 24px;
+    }
+
+    .chi-siamo-footer {
+      margin-top: 40px;
+      padding-top: 24px;
+      border-top: 1px solid var(--border);
+    }
+
+    /* ---- SERVIZI ---- */
+    #servizi {
+      padding: 120px 0;
+      background: var(--white);
+    }
+
+    .section-label {
+      font-family: 'DM Sans', sans-serif;
+      font-size: 11px;
+      font-weight: 400;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--text-tertiary);
+      margin-bottom: 16px;
+    }
+
+    .section-heading {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(36px, 5vw, 64px);
+      font-weight: 300;
+      color: var(--text-primary);
+      margin-bottom: 64px;
+      letter-spacing: -0.01em;
+    }
+
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 40px;
+    }
+
+    .card {
+      padding: 40px;
+      border: 1px solid var(--border);
+      box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+      transition: transform 0.3s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+    }
+
+    .card-numeral {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 48px;
+      font-weight: 300;
+      color: var(--border);
+      line-height: 1;
+      margin-bottom: 24px;
+    }
+
+    .card-title {
+      font-family: 'DM Sans', sans-serif;
+      font-size: 12px;
+      font-weight: 400;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--text-primary);
+      margin-bottom: 16px;
+    }
+
+    .card-body {
+      font-family: 'DM Sans', sans-serif;
+      font-size: 15px;
+      font-weight: 300;
+      line-height: 1.75;
+      color: #3D3D3D;
+    }
+
+    /* ---- TERRITORIO ---- */
+    #il-territorio {
+      padding: 120px 0;
+      background: var(--dark);
+    }
+
+    #il-territorio .container {
+      max-width: 800px;
+    }
+
+    .territorio-label {
+      font-family: 'DM Sans', sans-serif;
+      font-size: 11px;
+      font-weight: 400;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.4);
+      margin-bottom: 24px;
+    }
+
+    .territorio-heading {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(36px, 5vw, 64px);
+      font-weight: 300;
+      color: var(--white);
+      line-height: 1.1;
+      margin-bottom: 48px;
+      letter-spacing: -0.01em;
+    }
+
+    .territorio-body p {
+      font-family: 'DM Sans', sans-serif;
+      font-size: 16px;
+      font-weight: 300;
+      line-height: 1.9;
+      color: rgba(255,255,255,0.75);
+      margin-bottom: 28px;
+    }
+
+    .territorio-rule {
+      width: 100%;
+      height: 1px;
+      background: rgba(255,255,255,0.1);
+      margin-top: 64px;
+    }
+
+    /* ---- CONTATTI ---- */
+    #contatti {
+      padding: 120px 0;
+      background: var(--warm-off);
+    }
+
+    .contatti-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: start;
+    }
+
+    .contatti-heading {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(36px, 5vw, 64px);
+      font-weight: 300;
+      color: var(--text-primary);
+      margin-bottom: 24px;
+      letter-spacing: -0.01em;
+    }
+
+    .contatti-body {
+      font-family: 'DM Sans', sans-serif;
+      font-size: 16px;
+      font-weight: 300;
+      line-height: 1.75;
+      color: #3D3D3D;
+      margin-bottom: 32px;
+    }
+
+    .contatti-info {
+      font-family: 'DM Sans', sans-serif;
+      font-size: 14px;
+      font-weight: 300;
+      color: var(--text-secondary);
+      line-height: 2;
+    }
+
+    .form-group {
+      margin-bottom: 32px;
+    }
+
+    .form-label {
+      display: block;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 10px;
+      font-weight: 400;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--text-tertiary);
+      margin-bottom: 6px;
+    }
+
+    .form-input,
+    .form-textarea {
+      width: 100%;
+      border: none;
+      border-bottom: 1px solid var(--border);
+      background: transparent;
+      padding: 12px 0;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 15px;
+      font-weight: 300;
+      color: var(--text-primary);
+      outline: none;
+      transition: border-bottom-color 0.2s ease;
+      border-radius: 0;
+    }
+
+    .form-input:focus,
+    .form-textarea:focus {
+      border-bottom-color: var(--text-primary);
+    }
+
+    .form-textarea {
+      resize: vertical;
+      min-height: 100px;
+    }
+
+    .form-success {
+      display: none;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 13px;
+      font-weight: 300;
+      letter-spacing: 0.08em;
+      color: var(--text-secondary);
+      margin-top: 16px;
+    }
+
+    /* ---- FOOTER ---- */
+    footer {
+      padding: 40px 0;
+      background: var(--white);
+      border-top: 1px solid var(--border);
+    }
+
+    .footer-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+    }
+
+    .footer-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 16px;
+      font-weight: 400;
+      color: var(--text-primary);
+    }
+
+    .footer-location {
+      font-family: 'DM Sans', sans-serif;
+      font-size: 12px;
+      font-weight: 300;
+      color: var(--text-secondary);
+    }
+
+    .footer-credit {
+      font-family: 'DM Sans', sans-serif;
+      font-size: 12px;
+      font-weight: 300;
+      color: var(--text-secondary);
+    }
+
+    .footer-bottom {
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+    }
+
+    .footer-copy {
+      font-family: 'DM Sans', sans-serif;
+      font-size: 11px;
+      font-weight: 300;
+      color: var(--text-tertiary);
+    }
+
+    /* ---- VOICE WIDGET ---- */
+    .voice-trigger {
+      position: fixed;
+      bottom: 32px;
+      right: 32px;
+      width: 56px;
+      height: 56px;
+      background: var(--text-primary);
+      border: none;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      z-index: 9999;
+      transition: transform 0.2s ease;
+    }
+
+    .voice-trigger:hover {
+      transform: scale(1.05);
+    }
+
+    .voice-panel {
+      position: fixed;
+      bottom: 104px;
+      right: 32px;
+      width: 360px;
+      height: 520px;
+      background: var(--white);
+      border: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      z-index: 9999;
+      opacity: 0;
+      transform: translateY(12px);
+      pointer-events: none;
+      transition: opacity 0.3s ease, transform 0.3s ease;
+    }
+
+    .voice-panel.open {
+      opacity: 1;
+      transform: translateY(0);
+      pointer-events: all;
+    }
+
+    .voice-panel-header {
+      height: 60px;
+      border-bottom: 1px solid var(--border);
+      padding: 0 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .voice-panel-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 17px;
+      font-weight: 400;
+      color: var(--text-primary);
+    }
+
+    .voice-panel-status {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      background: #4CAF50;
+      border-radius: 50%;
+    }
+
+    .status-text {
+      font-family: 'DM Sans', sans-serif;
+      font-size: 11px;
+      font-weight: 400;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--text-secondary);
+    }
+
+    .voice-panel-close {
+      background: none;
+      border: none;
+      cursor: pointer;
+      width: 24px;
+      height: 24px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-tertiary);
+      font-size: 18px;
+      transition: color 0.2s ease;
+      margin-left: 12px;
+    }
+
+    .voice-panel-close:hover {
+      color: var(--text-primary);
+    }
+
+    .voice-messages {
+      flex: 1;
+      overflow-y: auto;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .message {
+      max-width: 80%;
+      padding: 12px 16px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 14px;
+      font-weight: 300;
+      line-height: 1.6;
+    }
+
+    .message.agent {
+      background: var(--off-white);
+      color: var(--text-primary);
+      align-self: flex-start;
+    }
+
+    .message.user {
+      background: var(--text-primary);
+      color: var(--white);
+      align-self: flex-end;
+    }
+
+    .typing-indicator {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      padding: 12px 16px;
+      background: var(--off-white);
+      align-self: flex-start;
+      max-width: 80px;
+    }
+
+    .typing-dot {
+      width: 6px;
+      height: 6px;
+      background: var(--text-tertiary);
+      border-radius: 50%;
+      animation: typingPulse 1.4s infinite;
+    }
+
+    .typing-dot:nth-child(2) { animation-delay: 0.2s; }
+    .typing-dot:nth-child(3) { animation-delay: 0.4s; }
+
+    @keyframes typingPulse {
+      0%, 100% { opacity: 0.3; transform: scale(0.8); }
+      50% { opacity: 1; transform: scale(1); }
+    }
+
+    .voice-input-area {
+      border-top: 1px solid var(--border);
+      padding: 0 16px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .voice-input-row {
+      height: 64px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .voice-text-input {
+      flex: 1;
+      border: none;
+      outline: none;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 14px;
+      font-weight: 300;
+      background: transparent;
+      color: var(--text-primary);
+    }
+
+    .voice-text-input::placeholder {
+      color: var(--text-tertiary);
+    }
+
+    .voice-send-btn {
+      width: 36px;
+      height: 36px;
+      background: var(--text-primary);
+      border: none;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: transform 0.2s ease;
+      flex-shrink: 0;
+    }
+
+    .voice-send-btn:hover {
+      transform: scale(1.05);
+    }
+
+    .voice-hold-btn {
+      width: 100%;
+      height: 40px;
+      background: none;
+      border: 1px solid var(--border);
+      font-family: 'DM Sans', sans-serif;
+      font-size: 11px;
+      font-weight: 400;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--text-secondary);
+      cursor: pointer;
+      margin-bottom: 12px;
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+
+    .voice-hold-btn:hover {
+      background: var(--surface);
+    }
+
+    /* ---- RESPONSIVE ---- */
+    @media (max-width: 768px) {
+      nav {
+        padding: 0 24px;
+      }
+
+      .nav-links {
+        display: none;
+      }
+
+      .nav-hamburger {
+        display: flex;
+      }
+
+      .container {
+        padding: 0 24px;
+      }
+
+      .hero-content {
+        padding: 0 24px;
+      }
+
+      .hero-bottom {
+        padding: 0 24px 32px;
+      }
+
+      #hero {
+        grid-template-columns: 1fr;
+        padding-top: 72px;
+      }
+
+      .hero-image {
+        display: none;
+      }
+
+      .chi-siamo-image {
+        aspect-ratio: 3 / 2;
+      }
+
+      #chi-siamo,
+      #servizi,
+      #il-territorio,
+      #contatti {
+        padding: 72px 0;
+      }
+
+      .chi-siamo-grid {
+        grid-template-columns: 1fr;
+        gap: 40px;
+      }
+
+      .cards-grid {
+        grid-template-columns: 1fr;
+        gap: 24px;
+      }
+
+      .contatti-grid {
+        grid-template-columns: 1fr;
+        gap: 48px;
+      }
+
+      .footer-top {
+        flex-direction: column;
+        gap: 8px;
+        text-align: center;
+      }
+
+      .voice-panel {
+        right: 16px;
+        left: 16px;
+        width: auto;
+        bottom: 96px;
+      }
+
+      .voice-trigger {
+        right: 16px;
+        bottom: 24px;
+      }
+    }
+
+    @media (max-width: 375px) {
+      .hero-heading {
+        font-size: 52px;
+      }
+    }
+
+    @media (min-width: 769px) and (max-width: 1024px) {
+      .cards-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .chi-siamo-grid {
+        gap: 48px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAVIGATION -->
+  <nav id="main-nav">
+    <a href="#hero" class="nav-brand">Gerardo Solimena</a>
+    <ul class="nav-links" id="nav-links">
+      <li><a href="#chi-siamo" data-section="chi-siamo">Chi Siamo</a></li>
+      <li><a href="#servizi" data-section="servizi">Servizi</a></li>
+      <li><a href="#il-territorio" data-section="il-territorio">Il Territorio</a></li>
+      <li><a href="#contatti" data-section="contatti">Contatti</a></li>
+    </ul>
+    <button class="nav-hamburger" id="hamburger" aria-label="Menu">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+  </nav>
+
+  <!-- MOBILE OVERLAY -->
+  <div class="nav-overlay" id="nav-overlay">
+    <button class="nav-overlay-close" id="overlay-close">Chiudi</button>
+    <ul class="nav-overlay-links">
+      <li><a href="#chi-siamo" class="overlay-link">Chi Siamo</a></li>
+      <li><a href="#servizi" class="overlay-link">Servizi</a></li>
+      <li><a href="#il-territorio" class="overlay-link">Il Territorio</a></li>
+      <li><a href="#contatti" class="overlay-link">Contatti</a></li>
+    </ul>
+  </div>
+
+  <!-- HERO -->
+  <section id="hero">
+    <div class="hero-content">
+      <span class="hero-ornament fade-in"></span>
+      <h1 class="hero-heading fade-in">Fatto a mano.<br>Fatto bene.</h1>
+      <p class="hero-sub fade-in">Gerardo Solimena — artigiano. Forenza, Basilicata.</p>
+      <p class="hero-tagline fade-in">Dal territorio lucano, per chi cerca qualita vera.</p>
+      <a href="#contatti" class="btn-primary fade-in">Richiedi un preventivo</a>
+    </div>
+    <div class="hero-image fade-in">
+      <img
+        src="https://images.unsplash.com/photo-1504328345606-18bbc8c9d7d1?auto=format&fit=crop&w=900&q=85"
+        alt="Laboratorio artigianale"
+        loading="eager">
+    </div>
+    <div class="hero-bottom">
+      <div class="hero-rule"></div>
+      <div class="hero-scroll">
+        <span class="hero-scroll-label">Scorri per scoprire</span>
+        <div class="hero-arrow"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CHI SIAMO -->
+  <section id="chi-siamo">
+    <div class="container">
+      <div class="chi-siamo-grid">
+        <div class="fade-in">
+          <p class="pull-quote">"Il lavoro onesto non ha bisogno di pubblicita. Ma merita di essere trovato."</p>
+        </div>
+        <div class="chi-siamo-body fade-in">
+          <p>Gerardo Solimena lavora a Forenza da decenni. La sua reputazione e costruita pezzo dopo pezzo, lavoro dopo lavoro, nel rispetto delle tradizioni artigiane della Basilicata. Non ha mai avuto bisogno di uno schermo per farsi conoscere — ma oggi, chi cerca qualita nel territorio potentino, merita di trovarlo.</p>
+          <p>Ogni incarico e trattato con la stessa attenzione: quello del vicino di casa e quello di chi viene da fuori regione. Perche il lavoro ben fatto non conosce eccezioni.</p>
+          <div class="chi-siamo-image">
+            <img
+              src="https://images.unsplash.com/photo-1565193566173-7a0ee3dbe261?auto=format&fit=crop&w=800&q=80"
+              alt="Officina artigiana"
+              loading="lazy">
+          </div>
+          <div class="chi-siamo-footer">
+            <span class="label">Forenza, Provincia di Potenza</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVIZI -->
+  <section id="servizi">
+    <div class="container">
+      <p class="section-label fade-in">Cosa facciamo</p>
+      <h2 class="section-heading fade-in">I nostri servizi</h2>
+      <div class="cards-grid">
+        <div class="card fade-in">
+          <div class="card-icon">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/>
+            </svg>
+          </div>
+          <div class="card-numeral">I</div>
+          <div class="card-title">Lavorazioni su misura</div>
+          <p class="card-body">Ogni progetto nasce da un confronto diretto. Ascoltiamo le esigenze, valutiamo i materiali, realizziamo soluzioni che durano nel tempo.</p>
+        </div>
+        <div class="card fade-in">
+          <div class="card-icon">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+            </svg>
+          </div>
+          <div class="card-numeral">II</div>
+          <div class="card-title">Consulenza e preventivi</div>
+          <p class="card-body">Prima di iniziare, si parla. Gerardo valuta ogni richiesta personalmente e fornisce un preventivo chiaro, senza sorprese.</p>
+        </div>
+        <div class="card fade-in">
+          <div class="card-icon">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="3"/>
+              <path d="M19.07 4.93a10 10 0 0 1 0 14.14M4.93 4.93a10 10 0 0 0 0 14.14"/>
+            </svg>
+          </div>
+          <div class="card-numeral">III</div>
+          <div class="card-title">Assistenza e manutenzione</div>
+          <p class="card-body">Il lavoro non finisce con la consegna. Siamo disponibili per interventi di manutenzione e assistenza nel tempo.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TERRITORIO -->
+  <section id="il-territorio">
+    <div class="container">
+      <p class="territorio-label fade-in">Basilicata, Italia</p>
+      <h2 class="territorio-heading fade-in">Radicati nella Basilicata piu autentica.</h2>
+      <div class="territorio-body">
+        <p class="fade-in">Forenza e un borgo dell'entroterra lucano, a pochi chilometri da Potenza, incastonato tra colline e silenzi che il turismo di massa non ha ancora raggiunto. E qui che Gerardo ha scelto di restare e di lavorare. Non per mancanza di opzioni, ma per convinzione: che la qualita vera nasce dal radicamento, dalla conoscenza del luogo, dalla fiducia costruita nel tempo con le persone del territorio.</p>
+        <p class="fade-in">La Basilicata e una regione che non si mostra — si scopre. Chi la conosce, non se ne va.</p>
+      </div>
+      <div class="territorio-rule fade-in"></div>
+    </div>
+  </section>
+
+  <!-- CONTATTI -->
+  <section id="contatti">
+    <div class="container">
+      <div class="contatti-grid">
+        <div class="fade-in">
+          <h2 class="contatti-heading">Parliamo.</h2>
+          <p class="contatti-body">Per un preventivo, una consulenza o semplicemente per saperne di piu, scrivete o chiamate direttamente.</p>
+          <div class="contatti-info">
+            <div class="contact-row">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.41 2 2 0 0 1 3.6 1.23h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.82a16 16 0 0 0 6.29 6.29l.96-.96a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+              <span>+39 333 780 9238</span>
+            </div>
+            <div class="contact-row">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+              <span>Forenza (PZ)</span>
+            </div>
+          </div>
+        </div>
+        <div class="fade-in">
+          <form id="contact-form" novalidate>
+            <div class="form-group">
+              <label class="form-label" for="nome">Nome e Cognome</label>
+              <input class="form-input" type="text" id="nome" name="nome" required placeholder="">
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="telefono">Telefono</label>
+              <input class="form-input" type="tel" id="telefono" name="telefono" required placeholder="">
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="messaggio">Messaggio</label>
+              <textarea class="form-textarea form-input" id="messaggio" name="messaggio" required placeholder=""></textarea>
+            </div>
+            <button type="submit" class="btn-primary">Invia richiesta</button>
+            <p class="form-success" id="form-success">Messaggio inviato</p>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="container">
+      <div class="footer-top">
+        <span class="footer-name">Gerardo Solimena — Artigiano</span>
+        <span class="footer-location">Forenza, Provincia di Potenza</span>
+        <span class="footer-credit">P.IVA in fase di pubblicazione</span>
+      </div>
+      <div class="footer-bottom">
+        <span class="footer-copy">Sito realizzato da Synervo</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- VOICE WIDGET -->
+  <button class="voice-trigger" id="voice-trigger" aria-label="Assistente virtuale">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/>
+      <path d="M19 10v2a7 7 0 0 1-14 0v-2"/>
+      <line x1="12" y1="19" x2="12" y2="23"/>
+      <line x1="8" y1="23" x2="16" y2="23"/>
+    </svg>
+  </button>
+
+  <div class="voice-panel" id="voice-panel">
+    <div class="voice-panel-header">
+      <span class="voice-panel-title">Gerardo Solimena</span>
+      <div class="voice-panel-status">
+        <div class="status-dot"></div>
+        <span class="status-text">Online</span>
+        <button class="voice-panel-close" id="voice-panel-close" aria-label="Chiudi">&#x2715;</button>
+      </div>
+    </div>
+    <div class="voice-messages" id="voice-messages"></div>
+    <div class="voice-input-area">
+      <div class="voice-input-row">
+        <input class="voice-text-input" id="voice-text-input" type="text" placeholder="Scrivi un messaggio...">
+        <button class="voice-send-btn" id="voice-send-btn" aria-label="Invia">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="22" y1="2" x2="11" y2="13"/>
+            <polygon points="22 2 15 22 11 13 2 9 22 2"/>
+          </svg>
+        </button>
+      </div>
+      <button class="voice-hold-btn" id="voice-hold-btn">Tieni premuto per parlare</button>
+    </div>
+  </div>
+
+  <script>
+    // ---- NAV SCROLL BORDER ----
+    const mainNav = document.getElementById('main-nav');
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 80) {
+        mainNav.classList.add('scrolled');
+      } else {
+        mainNav.classList.remove('scrolled');
+      }
+    });
+
+    // ---- HAMBURGER MENU ----
+    const hamburger = document.getElementById('hamburger');
+    const navOverlay = document.getElementById('nav-overlay');
+    const overlayClose = document.getElementById('overlay-close');
+    const overlayLinks = document.querySelectorAll('.overlay-link');
+
+    hamburger.addEventListener('click', () => {
+      navOverlay.classList.add('open');
+    });
+
+    overlayClose.addEventListener('click', () => {
+      navOverlay.classList.remove('open');
+    });
+
+    overlayLinks.forEach(link => {
+      link.addEventListener('click', () => {
+        navOverlay.classList.remove('open');
+      });
+    });
+
+    // ---- INTERSECTION OBSERVER — FADE IN ----
+    const fadeEls = document.querySelectorAll('.fade-in');
+    const fadeObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, { threshold: 0.12 });
+
+    // Instantly show elements already in viewport (no entrance animation)
+    const noTransStyle = document.createElement('style');
+    noTransStyle.textContent = '.fade-in { transition: none !important; }';
+    document.head.appendChild(noTransStyle);
+    fadeEls.forEach(el => {
+      fadeObserver.observe(el);
+      const r = el.getBoundingClientRect();
+      if (r.top < window.innerHeight && r.bottom > 0) el.classList.add('visible');
+    });
+    requestAnimationFrame(() => requestAnimationFrame(() => document.head.removeChild(noTransStyle)));
+
+    // ---- ACTIVE NAV LINK ----
+    const sections = document.querySelectorAll('section[id]');
+    const navLinks = document.querySelectorAll('.nav-links a[data-section]');
+
+    const navObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          navLinks.forEach(link => link.classList.remove('active'));
+          const activeLink = document.querySelector(`.nav-links a[data-section="${entry.target.id}"]`);
+          if (activeLink) activeLink.classList.add('active');
+        }
+      });
+    }, { threshold: 0.4 });
+
+    sections.forEach(s => navObserver.observe(s));
+
+    // ---- FORM SUBMISSION ----
+    const contactForm = document.getElementById('contact-form');
+    const formSuccess = document.getElementById('form-success');
+
+    contactForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const nome = document.getElementById('nome').value.trim();
+      const telefono = document.getElementById('telefono').value.trim();
+      const messaggio = document.getElementById('messaggio').value.trim();
+
+      if (!nome || !telefono || !messaggio) {
+        return;
+      }
+
+      formSuccess.style.display = 'block';
+      contactForm.querySelector('button[type="submit"]').textContent = 'Inviato';
+      contactForm.querySelector('button[type="submit"]').style.opacity = '0.6';
+    });
+
+    // ---- VOICE WIDGET ----
+    const voiceTrigger = document.getElementById('voice-trigger');
+    const voicePanel = document.getElementById('voice-panel');
+    const voicePanelClose = document.getElementById('voice-panel-close');
+    const voiceMessages = document.getElementById('voice-messages');
+    const voiceTextInput = document.getElementById('voice-text-input');
+    const voiceSendBtn = document.getElementById('voice-send-btn');
+    let panelOpened = false;
+
+    function createTypingIndicator() {
+      const el = document.createElement('div');
+      el.className = 'typing-indicator';
+      el.id = 'typing-indicator';
+      el.innerHTML = '<div class="typing-dot"></div><div class="typing-dot"></div><div class="typing-dot"></div>';
+      return el;
+    }
+
+    function addMessage(text, type) {
+      const msg = document.createElement('div');
+      msg.className = `message ${type}`;
+      msg.textContent = text;
+      voiceMessages.appendChild(msg);
+      voiceMessages.scrollTop = voiceMessages.scrollHeight;
+    }
+
+    function showWelcome() {
+      if (panelOpened) return;
+      panelOpened = true;
+      // SYNERVO: connect voice/chat API here
+      setTimeout(() => {
+        const typing = createTypingIndicator();
+        voiceMessages.appendChild(typing);
+        voiceMessages.scrollTop = voiceMessages.scrollHeight;
+        setTimeout(() => {
+          typing.remove();
+          addMessage('Buongiorno, sono Giulia. Posso aiutarla con informazioni sui servizi di Gerardo o fissare un appuntamento.', 'agent');
+        }, 1200);
+      }, 600);
+    }
+
+    voiceTrigger.addEventListener('click', () => {
+      voicePanel.classList.toggle('open');
+      if (voicePanel.classList.contains('open')) {
+        showWelcome();
+      }
+    });
+
+    voicePanelClose.addEventListener('click', () => {
+      voicePanel.classList.remove('open');
+    });
+
+    function sendMessage() {
+      const text = voiceTextInput.value.trim();
+      if (!text) return;
+      addMessage(text, 'user');
+      voiceTextInput.value = '';
+
+      // SYNERVO: connect voice/chat API here
+      const typing = createTypingIndicator();
+      voiceMessages.appendChild(typing);
+      voiceMessages.scrollTop = voiceMessages.scrollHeight;
+      setTimeout(() => {
+        typing.remove();
+        addMessage('Grazie per il messaggio. Un operatore ti risponderà a breve.', 'agent');
+      }, 1500);
+    }
+
+    voiceSendBtn.addEventListener('click', sendMessage);
+    voiceTextInput.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') sendMessage();
+    });
+  </script>
+
+</body>
+</html>
